@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host Dashboard - Airbnb Malawi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary), var(--malawi-green));
+            color: white;
+            padding: 30px 20px 20px;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .action-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .action-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .action-desc {
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+        
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .upcoming-booking {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .upcoming-booking:last-child {
+            border-bottom: none;
+        }
+        
+        .booking-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--gray);
+        }
+        
+        .booking-info {
+            flex: 1;
+        }
+        
+        .booking-guest {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+        
+        .booking-dates {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 2px;
+        }
+        
+        .booking-property {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        
+        .host-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        
+        .host-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+        
+        .host-nav-item.active {
+            color: var(--primary);
+        }
+        
+        .host-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+        
+        .content-area {
+            padding-bottom: 80px;
+        }
+        
+        .performance-chart {
+            height: 100px;
+            background: linear-gradient(90deg, var(--primary), var(--malawi-green));
+            border-radius: 10px;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <button class="btn btn-sm btn-outline-secondary" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <a href="index.html" class="logo">airbnb<span>Malawi</span></a>
+            <div class="d-flex">
+                <button class="btn btn-sm btn-outline-secondary">
+                    <i class="fas fa-bell"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container content-area">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <h3 class="mb-2">Host Dashboard</h3>
+        <p class="mb-0">Welcome back, Stanslous! 👋</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-number" id="totalEarnings">MK 0</span>
+            <span class="stat-label">Total Earnings</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number" id="totalBookings">0</span>
+            <span class="stat-label">Bookings</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number" id="occupancyRate">0%</span>
+            <span class="stat-label">Occupancy Rate</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number" id="hostRating">0.0</span>
+            <span class="stat-label">Your Rating</span>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section-card">
+        <h5 class="mb-3">Quick Actions</h5>
+        <div class="quick-actions">
+            <div class="action-card" onclick="addNewListing()">
+                <div class="action-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="action-title">Add Listing</div>
+                <div class="action-desc">List new property</div>
+            </div>
+            <div class="action-card" onclick="viewReservations()">
+                <div class="action-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="action-title">Reservations</div>
+                <div class="action-desc">Manage bookings</div>
+            </div>
+            <div class="action-card" onclick="viewListings()">
+                <div class="action-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="action-title">My Listings</div>
+                <div class="action-desc">View properties</div>
+            </div>
+            <div class="action-card" onclick="viewEarnings()">
+                <div class="action-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="action-title">Earnings</div>
+                <div class="action-desc">View income</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Chart -->
+    <div class="section-card">
+        <h5 class="mb-3">Performance</h5>
+        <div class="performance-chart">
+            <!-- Simple chart visualization -->
+        </div>
+        <p class="text-muted small text-center mt-2">Your listing performance this month</p>
+    </div>
+
+    <!-- Upcoming Bookings -->
+    <div class="section-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Upcoming Bookings</h5>
+            <a href="host-reservations.html" class="text-primary small">View all</a>
+        </div>
+
+        <div id="upcomingBookings">
+            <!-- Upcoming bookings will be loaded here -->
+        </div>
+
+        <div id="noUpcomingBookings" class="empty-state" style="display: none;">
+            <i class="far fa-calendar"></i>
+            <h6>No upcoming bookings</h6>
+            <p class="small">When you get bookings, they'll appear here</p>
+        </div>
+    </div>
+
+    <!-- Recent Reviews -->
+    <div class="section-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Recent Reviews</h5>
+            <a href="#" class="text-primary small">View all</a>
+        </div>
+
+        <div id="recentReviews">
+            <!-- Recent reviews will be loaded here -->
+        </div>
+
+        <div id="noReviews" class="empty-state" style="display: none;">
+            <i class="far fa-star"></i>
+            <h6>No reviews yet</h6>
+            <p class="small">Reviews from guests will appear here</p>
+        </div>
+    </div>
+</div>
+
+<!-- Host Bottom Navigation -->
+<nav class="host-nav">
+    <a href="host-dashboard.html" class="host-nav-item active">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+    </a>
+    <a href="my-listings.html" class="host-nav-item">
+        <i class="fas fa-home"></i>
+        <span>Listings</span>
+    </a>
+    <a href="host-reservations.html" class="host-nav-item">
+        <i class="fas fa-calendar-check"></i>
+        <span>Reservations</span>
+    </a>
+    <a href="host-earnings.html" class="host-nav-item">
+        <i class="fas fa-money-bill-wave"></i>
+        <span>Earnings</span>
+    </a>
+    <a href="profile.html" class="host-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+    </a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let hostData = {};
+    let upcomingBookings = [];
+    let recentReviews = [];
+
+    function goBack() {
+        window.location.href = 'profile.html';
+    }
+
+    function loadHostData() {
+        // Load host data from localStorage
+        const savedData = localStorage.getItem('userHostStatus');
+        if (savedData) {
+            hostData = JSON.parse(savedData);
+            updateDashboardStats();
+            loadUpcomingBookings();
+            loadRecentReviews();
+        } else {
+            // If no host data, redirect to profile
+            window.location.href = 'profile.html';
+        }
+    }
+
+    function updateDashboardStats() {
+        const stats = hostData.stats || {};
+        
+        document.getElementById('totalEarnings').textContent = `MK ${(stats.earnings || 0).toLocaleString()}`;
+        document.getElementById('totalBookings').textContent = stats.bookings || 0;
+        document.getElementById('occupancyRate').textContent = `${stats.occupancyRate || 0}%`;
+        document.getElementById('hostRating').textContent = stats.rating || '0.0';
+    }
+
+    function loadUpcomingBookings() {
+        const container = document.getElementById('upcomingBookings');
+        const emptyState = document.getElementById('noUpcomingBookings');
+        
+        // Sample upcoming bookings data
+        upcomingBookings = [
+            {
+                guest: 'Sarah Banda',
+                dates: 'Dec 15-20, 2024',
+                property: 'Lakeside Beach House',
+                nights: 5
+            },
+            {
+                guest: 'Mike Jere', 
+                dates: 'Jan 5-8, 2025',
+                property: 'Modern City Apartment',
+                nights: 3
+            }
+        ];
+        
+        if (upcomingBookings.length === 0) {
+            container.innerHTML = '';
+            emptyState.style.display = 'block';
+        } else {
+            emptyState.style.display = 'none';
+            container.innerHTML = '';
+            
+            upcomingBookings.forEach(booking => {
+                const bookingHTML = `
+                    <div class="upcoming-booking">
+                        <div class="booking-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="booking-info">
+                            <div class="booking-guest">${booking.guest}</div>
+                            <div class="booking-dates">${booking.dates} • ${booking.nights} nights</div>
+                            <div class="booking-property">${booking.property}</div>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm" onclick="messageGuest('${booking.guest}')">
+                            Message
+                        </button>
+                    </div>
+                `;
+                container.innerHTML += bookingHTML;
+            });
+        }
+    }
+
+    function loadRecentReviews() {
+        const container = document.getElementById('recentReviews');
+        const emptyState = document.getElementById('noReviews');
+        
+        // Sample reviews data
+        recentReviews = [
+            {
+                guest: 'Chikondi Mwale',
+                rating: 5,
+                comment: 'Amazing host! The place was clean and exactly as described.',
+                date: '2 days ago',
+                property: 'Lakeside Beach House'
+            }
+        ];
+        
+        if (recentReviews.length === 0) {
+            container.innerHTML = '';
+            emptyState.style.display = 'block';
+        } else {
+            emptyState.style.display = 'none';
+            container.innerHTML = '';
+            
+            recentReviews.forEach(review => {
+                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                const reviewHTML = `
+                    <div class="upcoming-booking">
+                        <div class="booking-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="booking-info">
+                            <div class="booking-guest">${review.guest}</div>
+                            <div style="color: gold; font-size: 0.9rem;">${stars}</div>
+                            <div style="font-size: 0.8rem; color: var(--gray); margin-top: 5px;">
+                                ${review.comment}
+                            </div>
+                            <div style="font-size: 0.7rem; color: var(--gray); margin-top: 5px;">
+                                ${review.date} • ${review.property}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += reviewHTML;
+            });
+        }
+    }
+
+    // Quick Action Functions
+    function addNewListing() {
+        window.location.href = 'host-registration.html';
+    }
+
+    function viewReservations() {
+        window.location.href = 'host-reservations.html';
+    }
+
+    function viewListings() {
+        window.location.href = 'my-listings.html';
+    }
+
+    function viewEarnings() {
+        window.location.href = 'host-earnings.html';
+    }
+
+    function messageGuest(guestName) {
+        alert(`Opening chat with ${guestName}...`);
+    }
+
+    // Initialize dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+        loadHostData();
+        
+        // Add click handlers for host navigation
+        const navItems = document.querySelectorAll('.host-nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                navItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                
+                const targetPage = this.getAttribute('href');
+                if (targetPage && targetPage !== 'host-dashboard.html') {
+                    window.location.href = targetPage;
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

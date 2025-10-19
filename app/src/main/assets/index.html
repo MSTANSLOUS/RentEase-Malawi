@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - Airbnb Malawi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Add Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* Explore page specific styles */
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 0;
+            gap: 15px;
+            margin-bottom: 10px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 70px;
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light);
+            margin-bottom: 5px;
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+
+        .category-item.active .category-icon {
+            background: var(--dark);
+            color: white;
+        }
+
+        .category-name {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .category-item.active .category-name {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .map-container {
+            height: 300px;
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+        }
+
+        .map-popup-image {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <a href="index.html" class="logo">airbnb<span>Malawi</span></a>
+            <div class="d-flex">
+                <button class="btn btn-sm btn-outline-secondary me-2">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="location.href='profile.html'">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar d-flex align-items-center">
+            <i class="fas fa-search"></i>
+            <input type="text" class="search-input" placeholder="Search destinations in Malawi...">
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Categories -->
+    <div class="categories">
+        <div class="category-item active">
+            <div class="category-icon">
+                <i class="fas fa-umbrella-beach"></i>
+            </div>
+            <div class="category-name">Beach</div>
+        </div>
+        <div class="category-item">
+            <div class="category-icon">
+                <i class="fas fa-mountain"></i>
+            </div>
+            <div class="category-name">Mountain</div>
+        </div>
+        <div class="category-item">
+            <div class="category-icon">
+                <i class="fas fa-water"></i>
+            </div>
+            <div class="category-name">Lake</div>
+        </div>
+        <div class="category-item">
+            <div class="category-icon">
+                <i class="fas fa-city"></i>
+            </div>
+            <div class="category-name">City</div>
+        </div>
+        <div class="category-item">
+            <div class="category-icon">
+                <i class="fas fa-campground"></i>
+            </div>
+            <div class="category-name">Camping</div>
+        </div>
+        <div class="category-item">
+            <div class="category-icon">
+                <i class="fas fa-swimming-pool"></i>
+            </div>
+            <div class="category-name">Luxury</div>
+        </div>
+    </div>
+
+    <!-- Map Container -->
+    <div class="map-container">
+        <div id="malawiMap" style="height: 100%; width: 100%; border-radius: 15px;"></div>
+        <div class="map-overlay">
+            <button class="btn btn-light btn-sm" onclick="toggleMapView()">
+                <i class="fas fa-list"></i> Show List
+            </button>
+        </div>
+    </div>
+
+    <!-- Properties Section -->
+    <div class="section-header">
+        <h2 class="section-title">Explore Malawi</h2>
+        <a href="#" class="section-link">See all</a>
+    </div>
+
+    <div class="row" id="propertiesList">
+        <!-- Properties will be loaded here -->
+    </div>
+
+    <!-- Experiences Section -->
+    <div class="section-header">
+        <h2 class="section-title">Local Experiences</h2>
+        <a href="#" class="section-link">See all</a>
+    </div>
+
+    <div class="categories">
+        <div class="category-item">
+            <div class="category-icon">
+                <i class="fas fa-hiking"></i>
+            </div>
+            <div class="category-name">Hiking</div>
+        </div>
+        <div class="category-item">
+            <div class="category-icon">
+                <i class="fas fa-fish"></i>
+            </div>
+            <div class="category-name">Fishing</div>
+        </div>
+        <div class="category-item">
+            <div class="category-icon">
+                <i class="fas fa-ship"></i>
+            </div>
+            <div class="category-name">Boating</div>
+        </div>
+        <div class="category-item">
+            <div class="category-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <div class="category-name">Food Tours</div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="index.html" class="nav-item active">
+        <i class="fas fa-search"></i>
+        <span>Explore</span>
+    </a>
+    <a href="wishlists.html" class="nav-item">
+        <i class="far fa-heart"></i>
+        <span>Wishlists</span>
+    </a>
+    <a href="trips.html" class="nav-item">
+        <i class="far fa-calendar"></i>
+        <span>Trips</span>
+    </a>
+    <a href="inbox.html" class="nav-item">
+        <i class="far fa-comment"></i>
+        <span>Inbox</span>
+    </a>
+    <a href="profile.html" class="nav-item">
+        <i class="far fa-user"></i>
+        <span>Profile</span>
+    </a>
+</nav>
+
+<!-- Add Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Enhanced Malawian properties data
+    const properties = [
+        {
+            name: "Lakeside Beach House - Mangochi",
+            price: "MK 25,000",
+            image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmVhY2glMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+            location: "Mangochi, Southern Region",
+            rating: 4.9,
+            reviews: 142,
+            type: "Entire house",
+            badge: "Popular"
+        },
+        {
+            name: "Modern City Apartment - Lilongwe",
+            price: "MK 35,000",
+            image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YXBhcnRtZW50fGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60",
+            location: "Area 43, Lilongwe",
+            rating: 4.7,
+            reviews: 89,
+            type: "Entire apartment",
+            badge: "New"
+        },
+        {
+            name: "Zomba Mountain Lodge",
+            price: "MK 20,000",
+            image: "https://images.unsplash.com/photo-1586375300773-8384e3e4916f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8bW91bnRhaW4lMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+            location: "Zomba Plateau",
+            rating: 4.8,
+            reviews: 67,
+            type: "Private room",
+            badge: "Trending"
+        },
+        {
+            name: "Lake Malawi Waterfront Villa",
+            price: "MK 45,000",
+            image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGxha2UlMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+            location: "Cape Maclear",
+            rating: 4.9,
+            reviews: 203,
+            type: "Entire villa",
+            badge: "Luxury"
+        }
+    ];
+
+    // Map variables
+    const malawiCenter = [-13.2543, 34.3015];
+    let map;
+
+    function loadProperties() {
+        const container = document.getElementById('propertiesList');
+        container.innerHTML = '';
+
+        properties.forEach(property => {
+            const card = `
+                <div class="col-12">
+                    <div class="property-card" onclick="openPropertyDetail(${properties.indexOf(property)})">
+                        <div style="position: relative;">
+                            <img src="${property.image}" class="property-image" alt="${property.name}">
+                            <div class="property-badge">${property.badge}</div>
+                        </div>
+                        <div class="property-info">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div style="flex: 1;">
+                                    <h5 class="property-title">${property.name}</h5>
+                                    <div class="property-location">
+                                        <i class="fas fa-map-marker-alt"></i> ${property.location}
+                                    </div>
+                                    <div class="property-price">${property.price} <span>/ night</span></div>
+                                    <div class="property-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>${property.rating} (${property.reviews} reviews)</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-primary btn-sm" onclick="event.stopPropagation(); addToWishlist(${properties.indexOf(property)})">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += card;
+        });
+    }
+
+    function openPropertyDetail(propertyIndex) {
+        // Save the selected property
+        localStorage.setItem('selectedProperty', JSON.stringify(properties[propertyIndex]));
+        // Navigate to property detail page
+        window.location.href = 'property-detail.html';
+    }
+
+    function addToWishlist(propertyIndex) {
+        const property = properties[propertyIndex];
+        alert(`Added ${property.name} to wishlist!`);
+        // In real app, save to localStorage or send to backend
+    }
+
+    function initializeMap() {
+        // Initialize map centered on Malawi
+        map = L.map('malawiMap').setView(malawiCenter, 7);
+
+        // Add OpenStreetMap tiles (FREE!)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 18
+        }).addTo(map);
+
+        // Add Malawi cities and properties
+        addMalawiPropertiesToMap();
+    }
+
+    function addMalawiPropertiesToMap() {
+        const malawiCities = [
+            {
+                name: "Lilongwe",
+                coords: [-13.9626, 33.7741],
+                properties: 15,
+                image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YXBhcnRtZW50fGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                name: "Blantyre",
+                coords: [-15.7861, 35.0058],
+                properties: 12,
+                image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YXBhcnRtZW50JTIwaW50ZXJpb3J8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                name: "Mzuzu",
+                coords: [-11.4359, 34.0089],
+                properties: 8,
+                image: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Y2FiaW58ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                name: "Mangochi",
+                coords: [-14.4869, 35.2557],
+                properties: 20,
+                image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmVhY2glMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                name: "Zomba",
+                coords: [-15.3761, 35.3357],
+                properties: 6,
+                image: "https://images.unsplash.com/photo-1586375300773-8384e3e4916f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8bW91bnRhaW4lMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60"
+            },
+            {
+                name: "Cape Maclear",
+                coords: [-14.0294, 34.8356],
+                properties: 25,
+                image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGxha2UlMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60"
+            }
+        ];
+
+        // Add markers for each city
+        malawiCities.forEach(city => {
+            // Create custom marker
+            const marker = L.marker(city.coords).addTo(map);
+
+            // Create popup content
+            const popupContent = `
+                <div style="min-width: 200px;">
+                    <img src="${city.image}" class="map-popup-image" alt="${city.name}">
+                    <h6 style="margin: 0 0 5px 0; font-weight: 600;">${city.name}</h6>
+                    <p style="margin: 0; color: #666; font-size: 0.9rem;">
+                        <i class="fas fa-home" style="margin-right: 5px;"></i>
+                        ${city.properties} properties available
+                    </p>
+                    <button class="btn btn-primary btn-sm mt-2" style="width: 100%;"
+                            onclick="viewCityProperties('${city.name}')">
+                        View Properties
+                    </button>
+                </div>
+            `;
+
+            marker.bindPopup(popupContent);
+
+            // Add circle to show density
+            L.circle(city.coords, {
+                color: 'transparent',
+                fillColor: '#FF385C',
+                fillOpacity: 0.2,
+                radius: city.properties * 1000
+            }).addTo(map);
+        });
+    }
+
+    function viewCityProperties(cityName) {
+        // Filter properties by city
+        const filteredProperties = properties.filter(property =>
+            property.location.toLowerCase().includes(cityName.toLowerCase())
+        );
+
+        if (filteredProperties.length > 0) {
+            // Update properties list
+            const container = document.getElementById('propertiesList');
+            container.innerHTML = '';
+
+            filteredProperties.forEach(property => {
+                const card = `
+                    <div class="col-12">
+                        <div class="property-card" onclick="openPropertyDetail(${properties.indexOf(property)})">
+                            <div style="position: relative;">
+                                <img src="${property.image}" class="property-image" alt="${property.name}">
+                                <div class="property-badge">${property.badge}</div>
+                            </div>
+                            <div class="property-info">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div style="flex: 1;">
+                                        <h5 class="property-title">${property.name}</h5>
+                                        <div class="property-location">
+                                            <i class="fas fa-map-marker-alt"></i> ${property.location}
+                                        </div>
+                                        <div class="property-price">${property.price} <span>/ night</span></div>
+                                        <div class="property-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span>${property.rating} (${property.reviews} reviews)</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="event.stopPropagation(); addToWishlist(${properties.indexOf(property)})">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+
+            // Scroll to properties section
+            document.querySelector('.section-header').scrollIntoView({
+                behavior: 'smooth'
+            });
+
+            // Show city name in section title
+            document.querySelector('.section-title').textContent = `Properties in ${cityName}`;
+        }
+    }
+
+    function toggleMapView() {
+        const mapContainer = document.querySelector('.map-container');
+        const propertiesSection = document.querySelector('#propertiesList').closest('.container');
+
+        if (mapContainer.style.display !== 'none') {
+            // Switch to list view
+            mapContainer.style.display = 'none';
+            propertiesSection.style.display = 'block';
+            document.querySelector('.map-overlay button').innerHTML = '<i class="fas fa-map"></i> Show Map';
+        } else {
+            // Switch to map view
+            mapContainer.style.display = 'block';
+            propertiesSection.style.display = 'none';
+            document.querySelector('.map-overlay button').innerHTML = '<i class="fas fa-list"></i> Show List';
+
+            // Refresh map if needed
+            setTimeout(() => {
+                map.invalidateSize();
+            }, 100);
+        }
+    }
+
+    // Initialize the app
+    document.addEventListener('DOMContentLoaded', function() {
+        loadProperties();
+        initializeMap(); // Initialize the map
+
+        // Add click handlers for category items
+        const categoryItems = document.querySelectorAll('.category-item');
+        categoryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                categoryItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    });
+</script>
+</body>
+</html>

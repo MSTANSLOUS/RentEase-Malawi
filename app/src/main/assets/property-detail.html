@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details - Airbnb Malawi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .property-gallery {
+            position: relative;
+            height: 300px;
+            border-radius: 0 0 20px 20px;
+            overflow: hidden;
+        }
+
+        .property-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .wishlist-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .property-content {
+            padding: 20px;
+            margin-top: -20px;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .booking-widget {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 15px;
+            border-top: 1px solid #f0f0f0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        .price-display {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .amenity-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .amenity-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .date-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .date-input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .guest-selector {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .host-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 0;
+            border-top: 1px solid #f0f0f0;
+            margin-top: 20px;
+        }
+
+        .host-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gray);
+        }
+    </style>
+</head>
+<body>
+<!-- Property Gallery -->
+<div class="property-gallery">
+    <img id="propertyMainImage" src="" alt="Property Image">
+    <button class="back-button" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    <button class="wishlist-button">
+        <i class="far fa-heart"></i>
+    </button>
+</div>
+
+<div class="property-content">
+    <h2 id="propertyTitle" class="mb-2"></h2>
+    <div class="property-location mb-3">
+        <i class="fas fa-map-marker-alt"></i>
+        <span id="propertyLocation"></span>
+    </div>
+
+    <div class="property-rating mb-3">
+        <i class="fas fa-star"></i>
+        <span id="propertyRating"></span>
+    </div>
+
+    <div class="amenity-grid">
+        <div class="amenity-item">
+            <div class="amenity-icon">
+                <i class="fas fa-user-friends"></i>
+            </div>
+            <span>4 guests</span>
+        </div>
+        <div class="amenity-item">
+            <div class="amenity-icon">
+                <i class="fas fa-bed"></i>
+            </div>
+            <span>2 bedrooms</span>
+        </div>
+        <div class="amenity-item">
+            <div class="amenity-icon">
+                <i class="fas fa-bath"></i>
+            </div>
+            <span>1 bathroom</span>
+        </div>
+        <div class="amenity-item">
+            <div class="amenity-icon">
+                <i class="fas fa-wifi"></i>
+            </div>
+            <span>WiFi</span>
+        </div>
+    </div>
+
+    <h5>Description</h5>
+    <p id="propertyDescription" class="text-muted"></p>
+
+    <!-- Host Section -->
+    <div class="host-section">
+        <div class="host-avatar">
+            <i class="fas fa-user-tie"></i>
+        </div>
+        <div>
+            <h6 class="mb-1">Hosted by <span id="hostName">James Phiri</span></h6>
+            <p class="text-muted mb-0">Superhost • 5 years hosting</p>
+        </div>
+    </div>
+</div>
+
+<!-- Booking Widget -->
+<div class="booking-widget">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="price-display" id="propertyPrice"></div>
+        <div class="text-muted">per night</div>
+    </div>
+
+    <div class="date-inputs">
+        <div>
+            <label class="form-label small">CHECK-IN</label>
+            <input type="date" class="date-input" id="checkinDate">
+        </div>
+        <div>
+            <label class="form-label small">CHECKOUT</label>
+            <input type="date" class="date-input" id="checkoutDate">
+        </div>
+    </div>
+
+    <div class="guest-selector">
+        <span>Guests</span>
+        <select id="guestCount" class="border-0">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+        </select>
+    </div>
+
+    <button class="btn btn-primary w-100" onclick="startBooking()">
+        <i class="fas fa-calendar-check me-2"></i>Reserve Now
+    </button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let currentProperty = null;
+
+    function goBack() {
+        window.history.back();
+    }
+
+    function loadPropertyDetails() {
+        // Get property data from localStorage
+        const propertyData = localStorage.getItem('selectedProperty');
+
+        if (propertyData) {
+            currentProperty = JSON.parse(propertyData);
+
+            // Update page content
+            document.getElementById('propertyMainImage').src = currentProperty.image;
+            document.getElementById('propertyTitle').textContent = currentProperty.name;
+            document.getElementById('propertyLocation').textContent = currentProperty.location;
+            document.getElementById('propertyRating').textContent = `${currentProperty.rating} (${currentProperty.reviews} reviews)`;
+            document.getElementById('propertyPrice').textContent = currentProperty.price;
+
+            // Generate description
+            document.getElementById('propertyDescription').textContent =
+                `Beautiful ${currentProperty.type.toLowerCase()} located in ${currentProperty.location}. Perfect for travelers looking for an authentic Malawian experience with modern amenities.`;
+        } else {
+            // Redirect back if no property data
+            window.location.href = 'index.html';
+        }
+    }
+
+    function startBooking() {
+        const checkinDate = document.getElementById('checkinDate').value;
+        const checkoutDate = document.getElementById('checkoutDate').value;
+        const guestCount = document.getElementById('guestCount').value;
+
+        if (!checkinDate || !checkoutDate) {
+            alert('Please select check-in and check-out dates');
+            return;
+        }
+
+        // Save booking details
+        const bookingDetails = {
+            property: currentProperty,
+            checkin: checkinDate,
+            checkout: checkoutDate,
+            guests: guestCount,
+            total: calculateTotal(currentProperty.price, checkinDate, checkoutDate)
+        };
+
+        localStorage.setItem('bookingDetails', JSON.stringify(bookingDetails));
+
+        // Navigate to booking confirmation
+        window.location.href = 'booking-confirm.html';
+    }
+
+    function calculateTotal(price, checkin, checkout) {
+        // Simple calculation - in real app, calculate based on nights
+        const priceNumber = parseInt(price.replace(/[^\d]/g, ''));
+        return `MK ${(priceNumber * 3).toLocaleString()}`; // 3 nights example
+    }
+
+    // Set minimum date to today
+    document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkinDate').min = today;
+
+        loadPropertyDetails();
+
+        // Update checkout min date when checkin changes
+        document.getElementById('checkinDate').addEventListener('change', function() {
+            document.getElementById('checkoutDate').min = this.value;
+        });
+    });
+</script>
+</body>
+</html>

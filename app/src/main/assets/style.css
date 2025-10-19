@@ -1,0 +1,239 @@
+:root {
+    --primary: #FF385C;
+    --secondary: #00A699;
+    --dark: #222222;
+    --light: #F7F7F7;
+    --gray: #717171;
+    --malawi-red: #CE1126;
+    --malawi-green: #339E35;
+    --malawi-black: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background-color: var(--light);
+    color: var(--dark);
+    padding-bottom: 80px;
+}
+
+/* Header Styles */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 12px 0;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--malawi-green);
+}
+
+.search-bar {
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 12px 20px;
+    margin: 15px 0;
+}
+
+.search-bar i {
+    color: var(--primary);
+    margin-right: 10px;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.7rem;
+}
+
+.nav-item.active {
+    color: var(--primary);
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+    margin-bottom: 3px;
+}
+
+/* Common Components */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 15px;
+}
+
+.section-title {
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.section-link {
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.property-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.property-card:active {
+    transform: scale(0.98);
+}
+
+.property-image {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+    position: relative;
+}
+
+.property-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.property-info {
+    padding: 15px;
+}
+
+.property-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.property-location {
+    color: var(--gray);
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.property-location i {
+    margin-right: 5px;
+    font-size: 0.8rem;
+}
+
+.property-price {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--dark);
+}
+
+.property-price span {
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--gray);
+}
+
+.property-rating {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.property-rating i {
+    color: var(--primary);
+    font-size: 0.8rem;
+    margin-right: 2px;
+}
+
+.property-rating span {
+    font-size: 0.8rem;
+    margin-left: 5px;
+    color: var(--gray);
+}
+
+/* Animation for cards */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.property-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--gray);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: var(--light);
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+}

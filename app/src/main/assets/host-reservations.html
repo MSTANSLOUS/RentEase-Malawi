@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations - Airbnb Malawi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .reservations-header {
+            background: linear-gradient(135deg, var(--primary), var(--malawi-green));
+            color: white;
+            padding: 30px 20px 20px;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 20px;
+        }
+
+        .reservation-tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .reservation-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .reservation-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .reservation-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .reservation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .guest-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .guest-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+
+        .guest-details h5 {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .guest-details p {
+            margin: 2px 0;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .reservation-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-confirmed {
+            background: #E8F5E8;
+            color: var(--malawi-green);
+        }
+
+        .status-pending {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .status-completed {
+            background: #F0F0F0;
+            color: var(--gray);
+        }
+
+        .status-cancelled {
+            background: #FFE8E8;
+            color: var(--primary);
+        }
+
+        .reservation-details {
+            border-top: 1px solid #f0f0f0;
+            padding-top: 15px;
+        }
+
+        .property-info {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .property-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .property-details {
+            flex: 1;
+        }
+
+        .property-details h6 {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .property-details p {
+            margin: 2px 0;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .dates-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .date-item {
+            text-align: center;
+            padding: 8px;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .date-label {
+            font-size: 0.7rem;
+            color: var(--gray);
+            margin-bottom: 2px;
+        }
+
+        .date-value {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .price-info {
+            text-align: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: linear-gradient(135deg, #f8f9ff, #e8f5e8);
+            border-radius: 8px;
+        }
+
+        .total-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .price-label {
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+
+        .reservation-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #f0f0f0;
+            border-radius: 8px;
+            background: white;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .action-btn.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .content-area {
+            padding-bottom: 80px;
+        }
+
+        .host-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .host-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+
+        .host-nav-item.active {
+            color: var(--primary);
+        }
+
+        .host-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <button class="btn btn-sm btn-outline-secondary" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <a href="index.html" class="logo">airbnb<span>Malawi</span></a>
+            <div class="d-flex">
+                <button class="btn btn-sm btn-outline-secondary">
+                    <i class="fas fa-filter"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container content-area">
+    <!-- Reservations Header -->
+    <div class="reservations-header">
+        <h3 class="mb-2">Reservations</h3>
+        <p class="mb-0">Manage your guest bookings</p>
+    </div>
+
+    <!-- Reservation Tabs -->
+    <div class="reservation-tabs">
+        <div class="reservation-tab active" onclick="showReservations('upcoming')">Upcoming</div>
+        <div class="reservation-tab" onclick="showReservations('pending')">Pending</div>
+        <div class="reservation-tab" onclick="showReservations('completed')">Completed</div>
+    </div>
+
+    <!-- Reservations Container -->
+    <div id="reservationsContainer">
+        <!-- Reservations will be loaded here -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state">
+        <i class="fas fa-calendar-check"></i>
+        <h4>No reservations yet</h4>
+        <p class="mb-3">When guests book your property, reservations will appear here</p>
+    </div>
+</div>
+
+<!-- Host Bottom Navigation -->
+<nav class="host-nav">
+    <a href="host-dashboard.html" class="host-nav-item">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+    </a>
+    <a href="my-listings.html" class="host-nav-item">
+        <i class="fas fa-home"></i>
+        <span>Listings</span>
+    </a>
+    <a href="host-reservations.html" class="host-nav-item active">
+        <i class="fas fa-calendar-check"></i>
+        <span>Reservations</span>
+    </a>
+    <a href="host-earnings.html" class="host-nav-item">
+        <i class="fas fa-money-bill-wave"></i>
+        <span>Earnings</span>
+    </a>
+    <a href="profile.html" class="host-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+    </a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let allReservations = [];
+    let currentTab = 'upcoming';
+
+    function goBack() {
+        window.location.href = 'host-dashboard.html';
+    }
+
+    function loadReservations() {
+        // Load reservations from localStorage or create sample data
+        const savedData = localStorage.getItem('hostReservations');
+
+        if (savedData) {
+            allReservations = JSON.parse(savedData);
+        } else {
+            // Create sample reservations data
+            allReservations = [
+                {
+                    id: 'RES001',
+                    guest: {
+                        name: 'Sarah Banda',
+                        phone: '+265 991 234 567',
+                        email: 'sarah@email.com'
+                    },
+                    property: {
+                        name: 'Lakeside Beach House - Mangochi',
+                        image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmVhY2glMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60',
+                        location: 'Mangochi'
+                    },
+                    dates: {
+                        checkin: '2024-12-15',
+                        checkout: '2024-12-20',
+                        nights: 5
+                    },
+                    guests: 2,
+                    total: 'MK 125,000',
+                    status: 'confirmed',
+                    bookedAt: '2024-11-20'
+                },
+                {
+                    id: 'RES002',
+                    guest: {
+                        name: 'Mike Jere',
+                        phone: '+265 992 345 678',
+                        email: 'mike@email.com'
+                    },
+                    property: {
+                        name: 'Modern City Apartment - Lilongwe',
+                        image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YXBhcnRtZW50fGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60',
+                        location: 'Lilongwe'
+                    },
+                    dates: {
+                        checkin: '2025-01-05',
+                        checkout: '2025-01-08',
+                        nights: 3
+                    },
+                    guests: 1,
+                    total: 'MK 105,000',
+                    status: 'pending',
+                    bookedAt: '2024-11-25'
+                },
+                {
+                    id: 'RES003',
+                    guest: {
+                        name: 'Chikondi Mwale',
+                        phone: '+265 993 456 789',
+                        email: 'chikondi@email.com'
+                    },
+                    property: {
+                        name: 'Zomba Mountain Lodge',
+                        image: 'https://images.unsplash.com/photo-1586375300773-8384e3e4916f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8bW91bnRhaW4lMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60',
+                        location: 'Zomba'
+                    },
+                    dates: {
+                        checkin: '2024-11-10',
+                        checkout: '2024-11-12',
+                        nights: 2
+                    },
+                    guests: 2,
+                    total: 'MK 40,000',
+                    status: 'completed',
+                    bookedAt: '2024-10-28'
+                }
+            ];
+            localStorage.setItem('hostReservations', JSON.stringify(allReservations));
+        }
+
+        showReservations(currentTab);
+    }
+
+    function showReservations(tab) {
+        currentTab = tab;
+
+        // Update active tab
+        document.querySelectorAll('.reservation-tab').forEach(tabEl => {
+            tabEl.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        // Filter reservations by status
+        let filteredReservations = [];
+        let statusMap = {
+            'upcoming': 'confirmed',
+            'pending': 'pending',
+            'completed': 'completed'
+        };
+
+        filteredReservations = allReservations.filter(res => res.status === statusMap[tab]);
+
+        displayReservations(filteredReservations);
+    }
+
+    function displayReservations(reservations) {
+        const container = document.getElementById('reservationsContainer');
+        const emptyState = document.getElementById('emptyState');
+
+        if (reservations.length === 0) {
+            container.innerHTML = '';
+            emptyState.style.display = 'block';
+        } else {
+            emptyState.style.display = 'none';
+            container.innerHTML = '';
+
+            reservations.forEach(reservation => {
+                const reservationHTML = createReservationCard(reservation);
+                container.innerHTML += reservationHTML;
+            });
+        }
+    }
+
+    function createReservationCard(reservation) {
+        const statusClass = `status-${reservation.status}`;
+        const statusText = getStatusText(reservation.status);
+
+        return `
+            <div class="reservation-card">
+                <div class="reservation-header">
+                    <div class="guest-info">
+                        <div class="guest-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="guest-details">
+                            <h5>${reservation.guest.name}</h5>
+                            <p>${reservation.guest.phone}</p>
+                            <p>${reservation.guest.email}</p>
+                        </div>
+                    </div>
+                    <div class="reservation-status ${statusClass}">
+                        ${statusText}
+                    </div>
+                </div>
+
+                <div class="reservation-details">
+                    <div class="property-info">
+                        <img src="${reservation.property.image}" class="property-image" alt="${reservation.property.name}">
+                        <div class="property-details">
+                            <h6>${reservation.property.name}</h6>
+                            <p>${reservation.property.location}</p>
+                            <p>${reservation.guests} guest${reservation.guests > 1 ? 's' : ''} • ${reservation.dates.nights} night${reservation.dates.nights > 1 ? 's' : ''}</p>
+                        </div>
+                    </div>
+
+                    <div class="dates-info">
+                        <div class="date-item">
+                            <div class="date-label">CHECK-IN</div>
+                            <div class="date-value">${formatDate(reservation.dates.checkin)}</div>
+                        </div>
+                        <div class="date-item">
+                            <div class="date-label">CHECK-OUT</div>
+                            <div class="date-value">${formatDate(reservation.dates.checkout)}</div>
+                        </div>
+                    </div>
+
+                    <div class="price-info">
+                        <div class="total-price">${reservation.total}</div>
+                        <div class="price-label">Total Amount</div>
+                    </div>
+
+                    <div class="reservation-actions">
+                        ${reservation.status === 'pending' ? `
+                            <button class="action-btn" onclick="declineReservation('${reservation.id}')">
+                                <i class="fas fa-times me-1"></i>Decline
+                            </button>
+                            <button class="action-btn primary" onclick="acceptReservation('${reservation.id}')">
+                                <i class="fas fa-check me-1"></i>Accept
+                            </button>
+                        ` : ''}
+
+                        ${reservation.status === 'confirmed' ? `
+                            <button class="action-btn" onclick="messageGuest('${reservation.guest.name}')">
+                                <i class="fas fa-comment me-1"></i>Message
+                            </button>
+                            <button class="action-btn" onclick="viewReservationDetails('${reservation.id}')">
+                                <i class="fas fa-eye me-1"></i>Details
+                            </button>
+                        ` : ''}
+
+                        ${reservation.status === 'completed' ? `
+                            <button class="action-btn" onclick="viewReservationDetails('${reservation.id}')">
+                                <i class="fas fa-eye me-1"></i>Details
+                            </button>
+                            <button class="action-btn primary" onclick="addReview('${reservation.id}')">
+                                <i class="fas fa-star me-1"></i>Review
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function getStatusText(status) {
+        const statusMap = {
+            'confirmed': 'Confirmed',
+            'pending': 'Pending',
+            'completed': 'Completed',
+            'cancelled': 'Cancelled'
+        };
+        return statusMap[status] || status;
+    }
+
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric'
+        });
+    }
+
+    function acceptReservation(reservationId) {
+        const reservation = allReservations.find(r => r.id === reservationId);
+        if (reservation) {
+            reservation.status = 'confirmed';
+            updateReservationsData();
+            showReservations(currentTab);
+            alert('Reservation accepted successfully!');
+        }
+    }
+
+    function declineReservation(reservationId) {
+        if (confirm('Are you sure you want to decline this reservation?')) {
+            const reservation = allReservations.find(r => r.id === reservationId);
+            if (reservation) {
+                reservation.status = 'cancelled';
+                updateReservationsData();
+                showReservations(currentTab);
+                alert('Reservation declined.');
+            }
+        }
+    }
+
+    function messageGuest(guestName) {
+        alert(`Opening chat with ${guestName}...`);
+    }
+
+    function viewReservationDetails(reservationId) {
+        const reservation = allReservations.find(r => r.id === reservationId);
+        if (reservation) {
+            alert(`Reservation Details:\n\nGuest: ${reservation.guest.name}\nProperty: ${reservation.property.name}\nCheck-in: ${reservation.dates.checkin}\nCheck-out: ${reservation.dates.checkout}\nGuests: ${reservation.guests}\nTotal: ${reservation.total}\nStatus: ${reservation.status}`);
+        }
+    }
+
+    function addReview(reservationId) {
+        alert('Opening review form...');
+    }
+
+    function updateReservationsData() {
+        localStorage.setItem('hostReservations', JSON.stringify(allReservations));
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+        loadReservations();
+
+        // Add click handlers for host navigation
+        const navItems = document.querySelectorAll('.host-nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetPage = this.getAttribute('href');
+                if (targetPage && targetPage !== 'host-reservations.html') {
+                    window.location.href = targetPage;
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

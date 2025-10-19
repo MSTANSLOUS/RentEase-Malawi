@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Listings - Airbnb Malawi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .listings-header {
+            background: linear-gradient(135deg, var(--primary), var(--malawi-green));
+            color: white;
+            padding: 30px 20px 20px;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 20px;
+        }
+
+        .add-listing-btn {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(255, 56, 92, 0.3);
+            z-index: 99;
+        }
+
+        .listing-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .listing-image {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .listing-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .listing-info {
+            padding: 15px;
+        }
+
+        .listing-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .listing-location {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .listing-location i {
+            margin-right: 5px;
+            font-size: 0.8rem;
+        }
+
+        .listing-price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .listing-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--dark);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+
+        .listing-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #f0f0f0;
+            border-radius: 8px;
+            background: white;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .action-btn.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .content-area {
+            padding-bottom: 80px;
+        }
+
+        .status-active {
+            background: var(--malawi-green);
+            color: white;
+        }
+
+        .status-inactive {
+            background: var(--gray);
+            color: white;
+        }
+
+        .host-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .host-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+
+        .host-nav-item.active {
+            color: var(--primary);
+        }
+
+        .host-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <button class="btn btn-sm btn-outline-secondary" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <a href="index.html" class="logo">airbnb<span>Malawi</span></a>
+            <div class="d-flex">
+                <button class="btn btn-sm btn-outline-secondary">
+                    <i class="fas fa-filter"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container content-area">
+    <!-- Listings Header -->
+    <div class="listings-header">
+        <h3 class="mb-2">My Listings</h3>
+        <p class="mb-0">Manage your properties and bookings</p>
+    </div>
+
+    <!-- Listings Container -->
+    <div id="listingsContainer">
+        <!-- Listings will be loaded here -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+        <i class="fas fa-home"></i>
+        <h4>No listings yet</h4>
+        <p class="mb-3">Start earning by listing your property</p>
+        <button class="btn btn-primary" onclick="addNewListing()">
+            <i class="fas fa-plus me-2"></i>Add Your First Listing
+        </button>
+    </div>
+</div>
+
+<!-- Add Listing Button -->
+<button class="add-listing-btn" onclick="addNewListing()">
+    <i class="fas fa-plus"></i>
+</button>
+
+<!-- Host Bottom Navigation -->
+<nav class="host-nav">
+    <a href="host-dashboard.html" class="host-nav-item">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+    </a>
+    <a href="my-listings.html" class="host-nav-item active">
+        <i class="fas fa-home"></i>
+        <span>Listings</span>
+    </a>
+    <a href="host-reservations.html" class="host-nav-item">
+        <i class="fas fa-calendar-check"></i>
+        <span>Reservations</span>
+    </a>
+    <a href="host-earnings.html" class="host-nav-item">
+        <i class="fas fa-money-bill-wave"></i>
+        <span>Earnings</span>
+    </a>
+    <a href="profile.html" class="host-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+    </a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let hostListings = [];
+
+    function goBack() {
+        window.location.href = 'host-dashboard.html';
+    }
+
+    function loadListings() {
+        // Load listings from localStorage
+        const savedData = localStorage.getItem('userHostStatus');
+        const emptyState = document.getElementById('emptyState');
+        const container = document.getElementById('listingsContainer');
+
+        if (savedData) {
+            const hostData = JSON.parse(savedData);
+            hostListings = hostData.listings || [];
+
+            if (hostListings.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+            } else {
+                emptyState.style.display = 'none';
+                displayListings(hostListings);
+            }
+        } else {
+            emptyState.style.display = 'block';
+        }
+    }
+
+    function displayListings(listings) {
+        const container = document.getElementById('listingsContainer');
+        container.innerHTML = '';
+
+        listings.forEach((listing, index) => {
+            const listingHTML = `
+                <div class="listing-card">
+                    <img src="${getListingImage(listing.propertyType)}" class="listing-image" alt="${listing.title}">
+                    <div class="listing-badge ${listing.status === 'active' ? 'status-active' : 'status-inactive'}">
+                        ${listing.status === 'active' ? 'Active' : 'Inactive'}
+                    </div>
+
+                    <div class="listing-info">
+                        <div class="listing-title">${listing.title}</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i> ${listing.location}
+                        </div>
+                        <div class="listing-price">${listing.pricePerNight}/night</div>
+
+                        <div class="listing-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">${listing.maxGuests}</span>
+                                <span class="stat-label">Guests</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">${listing.bedrooms}</span>
+                                <span class="stat-label">Bedrooms</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">${getBookingsCount(listing)}</span>
+                                <span class="stat-label">Bookings</span>
+                            </div>
+                        </div>
+
+                        <div class="listing-actions">
+                            <button class="action-btn" onclick="editListing(${index})">
+                                <i class="fas fa-edit me-1"></i>Edit
+                            </button>
+                            <button class="action-btn ${listing.status === 'active' ? '' : 'primary'}"
+                                    onclick="toggleListingStatus(${index})">
+                                <i class="fas ${listing.status === 'active' ? 'fa-pause' : 'fa-play'} me-1"></i>
+                                ${listing.status === 'active' ? 'Pause' : 'Activate'}
+                            </button>
+                            <button class="action-btn" onclick="viewListingDetails(${index})">
+                                <i class="fas fa-eye me-1"></i>View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += listingHTML;
+        });
+    }
+
+    function getListingImage(propertyType) {
+        const images = {
+            'house': 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmVhY2glMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60',
+            'apartment': 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YXBhcnRtZW50fGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60',
+            'room': 'https://images.unsplash.com/photo-1586375300773-8384e3e4916f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8bW91bnRhaW4lMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60',
+            'villa': 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGxha2UlMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60'
+        };
+        return images[propertyType] || images['house'];
+    }
+
+    function getBookingsCount(listing) {
+        // Simple booking count - in real app, this would come from actual booking data
+        return Math.floor(Math.random() * 5);
+    }
+
+    function addNewListing() {
+        window.location.href = 'host-registration.html';
+    }
+
+    function editListing(index) {
+        alert(`Editing listing: ${hostListings[index].title}`);
+        // In real app, this would open an edit form
+    }
+
+    function toggleListingStatus(index) {
+        const listing = hostListings[index];
+        listing.status = listing.status === 'active' ? 'inactive' : 'active';
+
+        // Update localStorage
+        updateHostData();
+
+        // Reload listings
+        loadListings();
+
+        alert(`Listing ${listing.status === 'active' ? 'activated' : 'paused'} successfully!`);
+    }
+
+    function viewListingDetails(index) {
+        const listing = hostListings[index];
+        alert(`Listing Details:\n\nTitle: ${listing.title}\nLocation: ${listing.location}\nType: ${listing.propertyType}\nPrice: ${listing.pricePerNight}/night\nStatus: ${listing.status}\nGuests: ${listing.maxGuests}\nBedrooms: ${listing.bedrooms}`);
+    }
+
+    function updateHostData() {
+        const savedData = localStorage.getItem('userHostStatus');
+        if (savedData) {
+            const hostData = JSON.parse(savedData);
+            hostData.listings = hostListings;
+            localStorage.setItem('userHostStatus', JSON.stringify(hostData));
+        }
+    }
+
+    // Add sample data if no listings exist
+    function addSampleListings() {
+        const savedData = localStorage.getItem('userHostStatus');
+        if (savedData) {
+            const hostData = JSON.parse(savedData);
+            if (!hostData.listings || hostData.listings.length === 0) {
+                hostData.listings = [
+                    {
+                        propertyType: 'house',
+                        title: 'Beautiful Lakeside House - Mangochi',
+                        description: 'Amazing lakeside property with stunning views',
+                        location: 'Mangochi, Southern Region',
+                        maxGuests: 4,
+                        bedrooms: 2,
+                        bathrooms: 1,
+                        beds: 2,
+                        pricePerNight: 'MK 25,000',
+                        cleaningFee: 'MK 10,000',
+                        securityDeposit: 'MK 20,000',
+                        minimumStay: 2,
+                        amenities: ['wifi', 'kitchen', 'parking'],
+                        status: 'active'
+                    }
+                ];
+                localStorage.setItem('userHostStatus', JSON.stringify(hostData));
+            }
+        }
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+        addSampleListings();
+        loadListings();
+
+        // Add click handlers for host navigation
+        const navItems = document.querySelectorAll('.host-nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetPage = this.getAttribute('href');
+                if (targetPage && targetPage !== 'my-listings.html') {
+                    window.location.href = targetPage;
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

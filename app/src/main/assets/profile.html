@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Airbnb Malawi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary), var(--malawi-green));
+            color: white;
+            padding: 40px 20px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin: 0 auto 15px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--gray);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #f0f0f0;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+
+        .menu-text {
+            flex: 1;
+        }
+
+        .menu-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .menu-subtitle {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .menu-arrow {
+            color: var(--gray);
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 15px;
+            background: white;
+            border: 2px solid var(--light);
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .verification-badge {
+            background: var(--malawi-green);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* Host Section Styles */
+        .host-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .host-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .host-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .host-description {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .host-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .host-stat {
+            text-align: center;
+        }
+
+        .host-stat-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .host-stat-label {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        .become-host-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .become-host-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .switch-to-hosting-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(255, 56, 92, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .switch-to-hosting-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 56, 92, 0.4);
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <a href="index.html" class="logo">airbnb<span>Malawi</span></a>
+            <div class="d-flex">
+                <button class="btn btn-sm btn-outline-secondary me-2">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <i class="fas fa-user"></i>
+        </div>
+        <h3 class="mb-2">Stanslous Musaya</h3>
+        <p class="mb-2">
+            <i class="fas fa-map-marker-alt me-1"></i> Lilongwe, Malawi
+            <span class="verification-badge">Verified</span>
+        </p>
+        <p class="mb-0">Joined December 2024</p>
+    </div>
+
+    <!-- Profile Stats -->
+    <div class="profile-stats">
+        <div class="stat-item">
+            <span class="stat-number">12</span>
+            <span class="stat-label">Trips</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">23</span>
+            <span class="stat-label">Wishlists</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">4.9</span>
+            <span class="stat-label">Rating</span>
+        </div>
+    </div>
+
+    <!-- Host Section - Show different content based on host status -->
+    <div id="hostSection">
+        <!-- Content will be loaded by JavaScript based on host status -->
+    </div>
+
+    <!-- Menu Items -->
+    <div class="menu-section">
+        <a href="#" class="menu-item">
+            <div class="menu-icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <div class="menu-text">
+                <div class="menu-title">Personal info</div>
+                <div class="menu-subtitle">Provide personal details and how we can reach you</div>
+            </div>
+            <div class="menu-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </a>
+
+        <a href="trips.html" class="menu-item">
+            <div class="menu-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="menu-text">
+                <div class="menu-title">Trips & bookings</div>
+                <div class="menu-subtitle">Manage your upcoming and past trips</div>
+            </div>
+            <div class="menu-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </a>
+
+        <a href="wishlists.html" class="menu-item">
+            <div class="menu-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="menu-text">
+                <div class="menu-title">Wishlists</div>
+                <div class="menu-subtitle">Your saved places and experiences</div>
+            </div>
+            <div class="menu-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </a>
+
+        <!-- Host Management Menu Items (shown only to hosts) -->
+        <div id="hostMenuItems" style="display: none;">
+            <a href="host-dashboard.html" class="menu-item">
+                <div class="menu-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="menu-text">
+                    <div class="menu-title">Host Dashboard</div>
+                    <div class="menu-subtitle">Manage your listings and earnings</div>
+                </div>
+                <div class="menu-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <a href="my-listings.html" class="menu-item">
+                <div class="menu-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="menu-text">
+                    <div class="menu-title">My Listings</div>
+                    <div class="menu-subtitle">Manage your properties</div>
+                </div>
+                <div class="menu-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <a href="host-reservations.html" class="menu-item">
+                <div class="menu-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="menu-text">
+                    <div class="menu-title">Reservations</div>
+                    <div class="menu-subtitle">Manage guest bookings</div>
+                </div>
+                <div class="menu-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </a>
+        </div>
+
+        <a href="#" class="menu-item">
+            <div class="menu-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="menu-text">
+                <div class="menu-title">Login & security</div>
+                <div class="menu-subtitle">Update your password and secure your account</div>
+            </div>
+            <div class="menu-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </a>
+
+        <a href="#" class="menu-item">
+            <div class="menu-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="menu-text">
+                <div class="menu-title">Notifications</div>
+                <div class="menu-subtitle">Choose notification preferences</div>
+            </div>
+            <div class="menu-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </a>
+
+        <a href="#" class="menu-item">
+            <div class="menu-icon">
+                <i class="fas fa-question-circle"></i>
+            </div>
+            <div class="menu-text">
+                <div class="menu-title">Help & support</div>
+                <div class="menu-subtitle">Get help, contact support</div>
+            </div>
+            <div class="menu-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </a>
+
+        <a href="#" class="menu-item">
+            <div class="menu-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="menu-text">
+                <div class="menu-title">About Airbnb Malawi</div>
+                <div class="menu-subtitle">Learn about our Malawian platform</div>
+            </div>
+            <div class="menu-arrow">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </a>
+    </div>
+
+    <!-- Logout Button -->
+    <button class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i>
+        Log out
+    </button>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <i class="fas fa-search"></i>
+        <span>Explore</span>
+    </a>
+    <a href="wishlists.html" class="nav-item">
+        <i class="far fa-heart"></i>
+        <span>Wishlists</span>
+    </a>
+    <a href="trips.html" class="nav-item">
+        <i class="far fa-calendar"></i>
+        <span>Trips</span>
+    </a>
+    <a href="inbox.html" class="nav-item">
+        <i class="far fa-comment"></i>
+        <span>Inbox</span>
+    </a>
+    <a href="profile.html" class="nav-item active">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+    </a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let isHost = false;
+    let hostStats = {
+        listings: 0,
+        earnings: 0,
+        rating: 0
+    };
+
+    function loadHostStatus() {
+        // Check if user is a host (from localStorage)
+        const hostData = localStorage.getItem('userHostStatus');
+        if (hostData) {
+            const data = JSON.parse(hostData);
+            isHost = data.isHost;
+            hostStats = data.stats || hostStats;
+        }
+
+        updateHostSection();
+    }
+
+    function updateHostSection() {
+        const hostSection = document.getElementById('hostSection');
+        const hostMenuItems = document.getElementById('hostMenuItems');
+
+        if (isHost) {
+            // User is already a host - show host dashboard
+            hostSection.innerHTML = `
+                <div class="host-section">
+                    <div class="host-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="host-title">Welcome back, Host!</div>
+                    <div class="host-description">
+                        Manage your listings and connect with guests from across Malawi
+                    </div>
+
+                    <div class="host-stats">
+                        <div class="host-stat">
+                            <span class="host-stat-number">${hostStats.listings}</span>
+                            <span class="host-stat-label">Listings</span>
+                        </div>
+                        <div class="host-stat">
+                            <span class="host-stat-number">MK ${hostStats.earnings.toLocaleString()}</span>
+                            <span class="host-stat-label">Earnings</span>
+                        </div>
+                        <div class="host-stat">
+                            <span class="host-stat-number">${hostStats.rating}</span>
+                            <span class="host-stat-label">Rating</span>
+                        </div>
+                    </div>
+
+                    <button class="switch-to-hosting-btn" onclick="switchToHosting()">
+                        <i class="fas fa-tachometer-alt me-2"></i>Go to Host Dashboard
+                    </button>
+                </div>
+            `;
+
+            // Show host menu items
+            hostMenuItems.style.display = 'block';
+        } else {
+            // User is not a host - show become host option
+            hostSection.innerHTML = `
+                <div class="host-section">
+                    <div class="host-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="host-title">Become a Host</div>
+                    <div class="host-description">
+                        Share your space with travelers and earn extra income.
+                        List your property in Malawi and start welcoming guests!
+                    </div>
+
+                    <div class="host-stats">
+                        <div class="host-stat">
+                            <span class="host-stat-number">500+</span>
+                            <span class="host-stat-label">Malawian Hosts</span>
+                        </div>
+                        <div class="host-stat">
+                            <span class="host-stat-number">MK 2M+</span>
+                            <span class="host-stat-label">Total Earnings</span>
+                        </div>
+                        <div class="host-stat">
+                            <span class="host-stat-number">4.8</span>
+                            <span class="host-stat-label">Avg Rating</span>
+                        </div>
+                    </div>
+
+                    <button class="become-host-btn" onclick="startHostRegistration()">
+                        <i class="fas fa-plus-circle me-2"></i>Start Hosting
+                    </button>
+                </div>
+            `;
+
+            // Hide host menu items
+            hostMenuItems.style.display = 'none';
+        }
+    }
+
+    function startHostRegistration() {
+        // Show host registration process
+        window.location.href = 'host-registration.html';
+    }
+
+    function switchToHosting() {
+        // Switch to host dashboard
+        window.location.href = 'host-dashboard.html';
+    }
+
+    function saveHostStatus() {
+        const hostData = {
+            isHost: isHost,
+            stats: hostStats
+        };
+        localStorage.setItem('userHostStatus', JSON.stringify(hostData));
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadHostStatus();
+
+        // Logout functionality
+        const logoutBtn = document.querySelector('.logout-btn');
+        logoutBtn.addEventListener('click', function() {
+            if (confirm('Are you sure you want to log out?')) {
+                alert('Logged out successfully!');
+                // In real app, this would redirect to login page
+            }
+        });
+
+        // Settings button functionality
+        const settingsBtn = document.querySelector('.btn-outline-secondary');
+        settingsBtn.addEventListener('click', function() {
+            alert('Settings page would open here!');
+        });
+
+        // Add click handlers for menu items
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const menuTitle = this.querySelector('.menu-title').textContent;
+                alert(`Opening ${menuTitle} page...`);
+                // In real app, this would navigate to respective pages
+            });
+        });
+    });
+</script>
+</body>
+</html>

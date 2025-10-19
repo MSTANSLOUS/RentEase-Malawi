@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlists - Airbnb Malawi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .wishlist-header {
+            background: linear-gradient(135deg, var(--primary), var(--malawi-green));
+            color: white;
+            padding: 30px 20px;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 20px;
+        }
+
+        .wishlist-tabs {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .wishlist-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            background: var(--light);
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .wishlist-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .wishlist-card {
+            position: relative;
+        }
+
+        .remove-wishlist {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <a href="index.html" class="logo">airbnb<span>Malawi</span></a>
+            <div class="d-flex">
+                <button class="btn btn-sm btn-outline-secondary me-2">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="location.href='profile.html'">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Wishlist Header -->
+    <div class="wishlist-header text-center">
+        <h1 class="mb-2">Your Wishlists</h1>
+        <p class="mb-0">Save places you'd like to stay</p>
+    </div>
+
+    <!-- Wishlist Tabs -->
+    <div class="wishlist-tabs">
+        <div class="wishlist-tab active">Homes</div>
+        <div class="wishlist-tab">Experiences</div>
+        <div class="wishlist-tab">Places</div>
+    </div>
+
+    <!-- Saved Properties -->
+    <div class="section-header">
+        <h2 class="section-title">Saved Homes (3)</h2>
+        <a href="#" class="section-link">Create list</a>
+    </div>
+
+    <div class="row" id="wishlistProperties">
+        <!-- Wishlist properties will be loaded here -->
+    </div>
+
+    <!-- Empty State (commented out for now) -->
+    <!--
+    <div class="empty-state">
+        <i class="far fa-heart"></i>
+        <h3>No wishlists yet</h3>
+        <p>Start exploring and save your favorite places</p>
+        <button class="btn btn-primary mt-3">Explore Homes</button>
+    </div>
+    -->
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <i class="fas fa-search"></i>
+        <span>Explore</span>
+    </a>
+    <a href="wishlists.html" class="nav-item active">
+        <i class="fas fa-heart"></i>
+        <span>Wishlists</span>
+    </a>
+    <a href="trips.html" class="nav-item">
+        <i class="far fa-calendar"></i>
+        <span>Trips</span>
+    </a>
+    <a href="inbox.html" class="nav-item">
+        <i class="far fa-comment"></i>
+        <span>Inbox</span>
+    </a>
+    <a href="profile.html" class="nav-item">
+        <i class="far fa-user"></i>
+        <span>Profile</span>
+    </a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const wishlistProperties = [
+        {
+            name: "Lakeside Beach House - Mangochi",
+            price: "MK 25,000",
+            image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmVhY2glMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+            location: "Mangochi, Southern Region",
+            rating: 4.9,
+            reviews: 142,
+            type: "Entire house",
+            badge: "Popular",
+            dateAdded: "Added 2 days ago"
+        },
+        {
+            name: "Zomba Mountain Lodge",
+            price: "MK 20,000",
+            image: "https://images.unsplash.com/photo-1586375300773-8384e3e4916f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8bW91bnRhaW4lMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+            location: "Zomba Plateau",
+            rating: 4.8,
+            reviews: 67,
+            type: "Private room",
+            badge: "Trending",
+            dateAdded: "Added 1 week ago"
+        },
+        {
+            name: "Lake Malawi Waterfront Villa",
+            price: "MK 45,000",
+            image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGxha2UlMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60",
+            location: "Cape Maclear",
+            rating: 4.9,
+            reviews: 203,
+            type: "Entire villa",
+            badge: "Luxury",
+            dateAdded: "Added today"
+        }
+    ];
+
+    function loadWishlistProperties() {
+        const container = document.getElementById('wishlistProperties');
+        container.innerHTML = '';
+
+        wishlistProperties.forEach(property => {
+            const card = `
+                <div class="col-12">
+                    <div class="property-card wishlist-card">
+                        <button class="remove-wishlist">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <div style="position: relative;">
+                            <img src="${property.image}" class="property-image" alt="${property.name}">
+                            <div class="property-badge">${property.badge}</div>
+                        </div>
+                        <div class="property-info">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div style="flex: 1;">
+                                    <h5 class="property-title">${property.name}</h5>
+                                    <div class="property-location">
+                                        <i class="fas fa-map-marker-alt"></i> ${property.location}
+                                    </div>
+                                    <div class="property-price">${property.price} <span>/ night</span></div>
+                                    <div class="property-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>${property.rating} (${property.reviews} reviews)</span>
+                                    </div>
+                                    <small class="text-muted">${property.dateAdded}</small>
+                                </div>
+                                <button class="btn btn-primary btn-sm">Book now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += card;
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadWishlistProperties();
+
+        // Wishlist tab functionality
+        const wishlistTabs = document.querySelectorAll('.wishlist-tab');
+        wishlistTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                wishlistTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Remove from wishlist functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.remove-wishlist')) {
+                const card = e.target.closest('.property-card');
+                card.style.opacity = '0';
+                setTimeout(() => {
+                    card.remove();
+                    // Update count in real app
+                }, 300);
+            }
+        });
+    });
+</script>
+</body>
+</html>

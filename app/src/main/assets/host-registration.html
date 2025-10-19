@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Host - Airbnb Malawi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .registration-header {
+            background: linear-gradient(135deg, var(--primary), var(--malawi-green));
+            color: white;
+            padding: 30px 20px;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .registration-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 0 20px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #ddd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            border: 3px solid white;
+        }
+
+        .step.active .step-number {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .step.completed .step-number {
+            background: var(--malawi-green);
+            border-color: var(--malawi-green);
+        }
+
+        .step-name {
+            font-size: 0.7rem;
+            color: var(--gray);
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .step.active .step-name {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .step-line {
+            flex: 1;
+            height: 3px;
+            background: #ddd;
+            margin: 0 10px;
+            margin-top: -25px;
+        }
+
+        .step.completed + .step-line {
+            background: var(--malawi-green);
+        }
+
+        .registration-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(255, 56, 92, 0.1);
+        }
+
+        .form-select {
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 0.9rem;
+        }
+
+        .next-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 15px 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255, 56, 92, 0.3);
+        }
+
+        .back-btn {
+            background: white;
+            color: var(--dark);
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 15px 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .host-benefits {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .benefit-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .benefit-title {
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .benefit-desc {
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+
+        .property-type-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .property-type-card {
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .property-type-card:hover {
+            border-color: var(--primary);
+        }
+
+        .property-type-card.selected {
+            border-color: var(--primary);
+            background: #f8f9ff;
+        }
+
+        .property-type-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .property-type-name {
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <button class="btn btn-sm btn-outline-secondary" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <a href="index.html" class="logo">airbnb<span>Malawi</span></a>
+            <div style="width: 40px;"></div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Registration Header -->
+    <div class="registration-header">
+        <h3 class="mb-2">Become a Host</h3>
+        <p class="mb-0">Share your space with travelers across Malawi</p>
+    </div>
+
+    <!-- Registration Steps -->
+    <div class="registration-steps">
+        <div class="step completed">
+            <div class="step-number">1</div>
+            <div class="step-name">Get Started</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step active">
+            <div class="step-number">2</div>
+            <div class="step-name">Property Details</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-name">Amenities</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-name">Pricing</div>
+        </div>
+    </div>
+
+    <!-- Registration Form -->
+    <div id="registrationForm">
+        <!-- Step 2: Property Details -->
+        <div class="registration-card" id="step2">
+            <h5 class="mb-4">Tell us about your property</h5>
+
+            <div class="form-group">
+                <label class="form-label">Property Type</label>
+                <div class="property-type-grid">
+                    <div class="property-type-card" onclick="selectPropertyType('house')">
+                        <div class="property-type-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="property-type-name">Entire House</div>
+                    </div>
+                    <div class="property-type-card" onclick="selectPropertyType('apartment')">
+                        <div class="property-type-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="property-type-name">Apartment</div>
+                    </div>
+                    <div class="property-type-card" onclick="selectPropertyType('room')">
+                        <div class="property-type-icon">
+                            <i class="fas fa-door-open"></i>
+                        </div>
+                        <div class="property-type-name">Private Room</div>
+                    </div>
+                    <div class="property-type-card" onclick="selectPropertyType('villa')">
+                        <div class="property-type-icon">
+                            <i class="fas fa-umbrella-beach"></i>
+                        </div>
+                        <div class="property-type-name">Villa</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Property Title</label>
+                <input type="text" class="form-control" id="propertyTitle" placeholder="e.g., Beautiful Lakeside House in Mangochi">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" id="propertyDescription" rows="3" placeholder="Describe your property..."></textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="form-label">Guests</label>
+                        <select class="form-select" id="maxGuests">
+                            <option value="1">1 guest</option>
+                            <option value="2" selected>2 guests</option>
+                            <option value="3">3 guests</option>
+                            <option value="4">4 guests</option>
+                            <option value="5">5 guests</option>
+                            <option value="6">6+ guests</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="form-label">Bedrooms</label>
+                        <select class="form-select" id="bedrooms">
+                            <option value="1">1 bedroom</option>
+                            <option value="2" selected>2 bedrooms</option>
+                            <option value="3">3 bedrooms</option>
+                            <option value="4">4 bedrooms</option>
+                            <option value="5">5+ bedrooms</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="form-label">Bathrooms</label>
+                        <select class="form-select" id="bathrooms">
+                            <option value="1">1 bathroom</option>
+                            <option value="2">2 bathrooms</option>
+                            <option value="3">3+ bathrooms</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-group">
+                        <label class="form-label">Beds</label>
+                        <select class="form-select" id="beds">
+                            <option value="1">1 bed</option>
+                            <option value="2" selected>2 beds</option>
+                            <option value="3">3 beds</option>
+                            <option value="4">4+ beds</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Location</label>
+                <input type="text" class="form-control" id="propertyLocation" placeholder="Enter your property address">
+                <small class="text-muted">We'll only share exact address with confirmed guests</small>
+            </div>
+
+            <button class="next-btn" onclick="nextStep()">
+                Continue to Amenities <i class="fas fa-arrow-right ms-2"></i>
+            </button>
+            <button class="back-btn" onclick="previousStep()">
+                <i class="fas fa-arrow-left me-2"></i>Back
+            </button>
+        </div>
+    </div>
+
+    <!-- Host Benefits -->
+    <div class="registration-card">
+        <h6 class="mb-3">Why host with Airbnb Malawi?</h6>
+        <div class="host-benefits">
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="benefit-title">Earn Money</div>
+                <div class="benefit-desc">Supplement your income</div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="benefit-title">Host Protection</div>
+                <div class="benefit-desc">$1M property damage protection</div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="benefit-title">Meet People</div>
+                <div class="benefit-desc">Connect with travelers</div>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <div class="benefit-title">Full Control</div>
+                <div class="benefit-desc">Set your own rules and prices</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let currentStep = 2;
+    let selectedPropertyType = '';
+    let hostData = {};
+
+    function goBack() {
+        if (confirm('Are you sure you want to cancel host registration?')) {
+            window.location.href = 'profile.html';
+        }
+    }
+
+    function selectPropertyType(type) {
+        selectedPropertyType = type;
+
+        // Update UI to show selection
+        document.querySelectorAll('.property-type-card').forEach(card => {
+            card.classList.remove('selected');
+        });
+        event.target.closest('.property-type-card').classList.add('selected');
+    }
+
+    function nextStep() {
+        // Validate current step
+        if (currentStep === 2) {
+            if (!selectedPropertyType) {
+                alert('Please select a property type');
+                return;
+            }
+            if (!document.getElementById('propertyTitle').value) {
+                alert('Please enter a property title');
+                return;
+            }
+            if (!document.getElementById('propertyLocation').value) {
+                alert('Please enter your property location');
+                return;
+            }
+
+            // Save step 2 data
+            hostData.propertyType = selectedPropertyType;
+            hostData.title = document.getElementById('propertyTitle').value;
+            hostData.description = document.getElementById('propertyDescription').value;
+            hostData.location = document.getElementById('propertyLocation').value;
+            hostData.maxGuests = document.getElementById('maxGuests').value;
+            hostData.bedrooms = document.getElementById('bedrooms').value;
+            hostData.bathrooms = document.getElementById('bathrooms').value;
+            hostData.beds = document.getElementById('beds').value;
+        }
+
+        // Move to next step
+        currentStep++;
+        updateStepDisplay();
+
+        if (currentStep === 3) {
+            loadStep3();
+        } else if (currentStep === 4) {
+            loadStep4();
+        } else if (currentStep === 5) {
+            completeRegistration();
+        }
+    }
+
+    function previousStep() {
+        if (currentStep > 2) {
+            currentStep--;
+            updateStepDisplay();
+        } else {
+            window.location.href = 'profile.html';
+        }
+    }
+
+    function updateStepDisplay() {
+        // Update step indicators
+        document.querySelectorAll('.step').forEach((step, index) => {
+            step.classList.remove('active', 'completed');
+            if (index + 2 < currentStep) {
+                step.classList.add('completed');
+            } else if (index + 2 === currentStep) {
+                step.classList.add('active');
+            }
+        });
+    }
+
+    function loadStep3() {
+        document.getElementById('registrationForm').innerHTML = `
+            <div class="registration-card" id="step3">
+                <h5 class="mb-4">What amenities do you offer?</h5>
+
+                <div class="form-group">
+                    <label class="form-label">Essential Amenities</label>
+                    <div class="amenities-list">
+                        ${createAmenityCheckbox('wifi', 'WiFi', 'fas fa-wifi')}
+                        ${createAmenityCheckbox('kitchen', 'Kitchen', 'fas fa-utensils')}
+                        ${createAmenityCheckbox('parking', 'Free Parking', 'fas fa-parking')}
+                        ${createAmenityCheckbox('tv', 'TV', 'fas fa-tv')}
+                        ${createAmenityCheckbox('ac', 'Air Conditioning', 'fas fa-wind')}
+                        ${createAmenityCheckbox('heating', 'Heating', 'fas fa-temperature-high')}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Safety Features</label>
+                    <div class="amenities-list">
+                        ${createAmenityCheckbox('smoke_alarm', 'Smoke Alarm', 'fas fa-smoking')}
+                        ${createAmenityCheckbox('first_aid', 'First Aid Kit', 'fas fa-first-aid')}
+                        ${createAmenityCheckbox('fire_extinguisher', 'Fire Extinguisher', 'fas fa-fire-extinguisher')}
+                    </div>
+                </div>
+
+                <button class="next-btn" onclick="nextStep()">
+                    Continue to Pricing <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+                <button class="back-btn" onclick="previousStep()">
+                    <i class="fas fa-arrow-left me-2"></i>Back
+                </button>
+            </div>
+        `;
+    }
+
+    function createAmenityCheckbox(id, label, icon) {
+        return `
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="${id}">
+                <label class="form-check-label" for="${id}">
+                    <i class="${icon} me-2"></i>${label}
+                </label>
+            </div>
+        `;
+    }
+
+    function loadStep4() {
+        document.getElementById('registrationForm').innerHTML = `
+            <div class="registration-card" id="step4">
+                <h5 class="mb-4">Set your pricing</h5>
+
+                <div class="form-group">
+                    <label class="form-label">Price per night (MWK)</label>
+                    <input type="number" class="form-control" id="pricePerNight" placeholder="25000" min="5000" step="1000">
+                    <small class="text-muted">Recommended: MK 15,000 - MK 50,000 per night</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Cleaning fee (MWK)</label>
+                    <input type="number" class="form-control" id="cleaningFee" placeholder="10000" min="0" step="1000">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Security deposit (MWK)</label>
+                    <input type="number" class="form-control" id="securityDeposit" placeholder="20000" min="0" step="1000">
+                    <small class="text-muted">Refundable deposit for damages</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Minimum stay</label>
+                    <select class="form-select" id="minimumStay">
+                        <option value="1">1 night</option>
+                        <option value="2" selected>2 nights</option>
+                        <option value="3">3 nights</option>
+                        <option value="4">4+ nights</option>
+                    </select>
+                </div>
+
+                <button class="next-btn" onclick="completeRegistration()">
+                    Complete Registration <i class="fas fa-check ms-2"></i>
+                </button>
+                <button class="back-btn" onclick="previousStep()">
+                    <i class="fas fa-arrow-left me-2"></i>Back
+                </button>
+            </div>
+        `;
+    }
+
+    function completeRegistration() {
+        // Save pricing data
+        hostData.pricePerNight = document.getElementById('pricePerNight').value;
+        hostData.cleaningFee = document.getElementById('cleaningFee').value;
+        hostData.securityDeposit = document.getElementById('securityDeposit').value;
+        hostData.minimumStay = document.getElementById('minimumStay').value;
+
+        // Save amenities
+        hostData.amenities = [];
+        document.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+            hostData.amenities.push(checkbox.id);
+        });
+
+        // Complete host registration
+        const hostStatus = {
+            isHost: true,
+            stats: {
+                listings: 1,
+                earnings: 0,
+                rating: 0
+            },
+            listings: [hostData]
+        };
+
+        localStorage.setItem('userHostStatus', JSON.stringify(hostStatus));
+
+        // Show success message
+        alert('🎉 Congratulations! You are now a host!\n\nYour property has been listed and is now visible to travelers across Malawi.');
+
+        // Redirect to host dashboard
+        window.location.href = 'host-dashboard.html';
+    }
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+        updateStepDisplay();
+    });
+</script>
+</body>
+</html>
